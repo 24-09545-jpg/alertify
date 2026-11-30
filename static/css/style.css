@@ -838,5 +838,5 @@ body.landing { background: #0B1118; }
 
 /* Logos of any shape fit their box without stretching (see LOGO_CHOICES in app.py). */
 img[src*="/static/img/logo."] { object-fit: contain; }
-/* The logo is dark red: give it a white tile on dark backgrounds so it stays visible. */
-.brand.light img, .sidebar-admin .brand img { background: #fff; border-radius: 10px; padding: 3px; }
+/* Lift the logo slightly so it lines up with the "ALERTIFY / Batangas City" text. */
+.brand img { position: relative; top: -3px; }
