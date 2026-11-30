@@ -5,7 +5,7 @@
 {% block body %}
 <header class="lnav" id="lnav">
   <a class="brand light" href="{{ url_for('index') }}">
-    <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="34" height="34">
+    <img src="{{ logo_url() }}" alt="" width="34" height="34">
     <span><b>ALERTIFY</b><small>Batangas City</small></span>
   </a>
   <nav class="lnav-links" id="lnav-links">
@@ -139,7 +139,7 @@
 <footer class="lfoot">
   <div class="lfoot-inner">
     <div>
-      <a class="brand light" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="30" height="30"><span><b>ALERTIFY</b><small>Be Aware. Be Prepared. Stay Safe.</small></span></a>
+      <a class="brand light" href="{{ url_for('index') }}"><img src="{{ logo_url() }}" alt="" width="30" height="30"><span><b>ALERTIFY</b><small>Be Aware. Be Prepared. Stay Safe.</small></span></a>
       <p class="disclaimer">ALERTIFY supplements, but does not replace, official government emergency instructions and professional responders. Evacuation center and contact data are reference records pending administrator verification unless marked verified.</p>
     </div>
     <div class="lfoot-links">
@@ -154,7 +154,7 @@
 {% if not current_user.is_authenticated %}
 <dialog class="start-modal" id="start-modal" aria-labelledby="start-title">
   <form method="dialog" class="start-x-form"><button class="icon-btn sm start-x" aria-label="Close">✕</button></form>
-  <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="44" height="44">
+  <img src="{{ logo_url() }}" alt="" width="44" height="44">
   <h2 id="start-title">Log in to ALERTIFY</h2>
   <p class="muted">Save your reports to <b>My Disaster History</b> and get notifications.</p>
 

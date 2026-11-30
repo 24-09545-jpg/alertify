@@ -10,7 +10,7 @@
     </div>
   </aside>
   <main id="main" class="auth-main">
-    <a class="brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="34" height="34"><span><b>ALERTIFY</b><small>Batangas City</small></span></a>
+    <a class="brand" href="{{ url_for('index') }}"><img src="{{ logo_url() }}" alt="" width="34" height="34"><span><b>ALERTIFY</b><small>Batangas City</small></span></a>
     <div class="auth-card">
       {{ m.flashes() }}
       {% block auth %}{% endblock %}

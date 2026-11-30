@@ -135,6 +135,20 @@ app.jinja_env.filters["ph"] = ph_time
 app.jinja_env.filters["from_json"] = lambda s: json.loads(s or "{}")
 app.jinja_env.globals["icon"] = icon
 
+# Logo: put logo.png, logo.jpg, logo.webp or logo.svg in static/img/.
+# The first one found (in this order) is used everywhere, including the browser tab.
+LOGO_CHOICES = ["logo.png", "logo.jpg", "logo.jpeg", "logo.webp", "logo.svg"]
+
+
+def logo_url():
+    """URL of the site logo, so swapping the logo never needs template edits."""
+    img_dir = os.path.join(BASE_DIR, "static", "img")
+    name = next((n for n in LOGO_CHOICES if os.path.exists(os.path.join(img_dir, n))), "logo.svg")
+    return url_for("static", filename="img/" + name)
+
+
+app.jinja_env.globals["logo_url"] = logo_url
+
 
 def csrf_token():
     if "csrf" not in session:
