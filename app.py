@@ -135,15 +135,30 @@ app.jinja_env.filters["ph"] = ph_time
 app.jinja_env.filters["from_json"] = lambda s: json.loads(s or "{}")
 app.jinja_env.globals["icon"] = icon
 
-# Logo: put logo.png, logo.jpg, logo.webp or logo.svg in static/img/.
-# The first one found (in this order) is used everywhere, including the browser tab.
-LOGO_CHOICES = ["logo.png", "logo.jpg", "logo.jpeg", "logo.webp", "logo.svg"]
+# Logo: put a file named "logo" (png, jpg, jpeg, webp or svg) in static/img/.
+# It is used everywhere, including the browser tab. Matching ignores capital
+# letters and doubled extensions (Logo.PNG, logo.png.png) because Windows hides
+# extensions while Vercel's Linux servers are case-sensitive.
+LOGO_EXTENSIONS = ["png", "jpg", "jpeg", "webp", "svg"]  # preferred first
+
+
+def find_logo_file(img_dir):
+    """Actual file name of the logo in img_dir, or None if there is none."""
+    try:
+        names = os.listdir(img_dir)
+    except OSError:
+        return None
+    found = {}
+    for name in names:
+        parts = name.lower().split(".")
+        if len(parts) >= 2 and parts[0] == "logo" and parts[-1] in LOGO_EXTENSIONS:
+            found.setdefault(parts[-1], name)
+    return next((found[ext] for ext in LOGO_EXTENSIONS if ext in found), None)
 
 
 def logo_url():
     """URL of the site logo, so swapping the logo never needs template edits."""
-    img_dir = os.path.join(BASE_DIR, "static", "img")
-    name = next((n for n in LOGO_CHOICES if os.path.exists(os.path.join(img_dir, n))), "logo.svg")
+    name = find_logo_file(os.path.join(BASE_DIR, "static", "img")) or "logo.png"
     return url_for("static", filename="img/" + name)
 
 
